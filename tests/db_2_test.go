@@ -5,6 +5,8 @@ import (
 	"testing"
 	"time"
 
+	"Sprint-Thirthteen-Final/pkg/datab"
+
 	"github.com/jmoiron/sqlx"
 	"github.com/stretchr/testify/assert"
 	_ "modernc.org/sqlite"
@@ -31,6 +33,10 @@ func openDB(t *testing.T) *sqlx.DB {
 	}
 	db, err := sqlx.Connect("sqlite", dbfile)
 	assert.NoError(t, err)
+
+	_, err = db.Exec(datab.Schema)
+	assert.NoError(t, err)
+
 	return db
 }
 
